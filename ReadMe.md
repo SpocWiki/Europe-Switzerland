@@ -1224,6 +1224,19 @@ Cities <a id="cities"></a>:
 
 ^cities
 
+Cities with their canton's population and output per head, joined on the canton link <a id="cities-by-canton"></a>: 
+
+```dataview
+TABLE WITHOUT ID c.City AS City, c["Pop/k"] AS "City k", k["Pop/k"] AS "Canton k", round(100 * c["Pop/k"] / k["Pop/k"]) AS "%", k["GRDPpP/kCHF"] AS GRDPpP
+WHERE file.path = this.file.path
+FLATTEN tableRows("#cities") AS c
+FLATTEN tableRows("#cantons") AS k
+WHERE regexreplace(c.Canton, "[|].*$", "") = regexreplace(k.Canton, "[|].*$", "")
+SORT k["GRDPpP/kCHF"] DESC
+```
+
+Geneva and St. Gallen are missing, since their cells in the canton table are plain text, not links. 
+
 ## #has_/text_of_/abstract  
 
 > **Switzerland**, officially the Swiss Confederation, 
