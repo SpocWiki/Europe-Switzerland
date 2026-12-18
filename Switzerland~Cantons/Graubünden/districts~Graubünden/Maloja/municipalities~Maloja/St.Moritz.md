@@ -18,7 +18,7 @@ tags:
   - excalidraw
 SpocWebEntityId: 34477
 isDeleted: false
-confidential: private
+confidential: public
 dv_is_a_: "[[../../../../../../../../../Geography/Place|Place]]"
 dv_has_place_longitude: 9.83
 dv_has_place_latitude: 46.5
